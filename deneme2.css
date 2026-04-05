@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #333;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.navbar nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #555;
+}
+
+.navbar nav a.active {
+    color: #2d6cdf;
+    border-bottom: 2px solid #2d6cdf;
+    padding-bottom: 5px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.actions input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.login {
+    background: #eee;
+}
+
+.register {
+    background: #2d6cdf;
+    color: #fff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.forum-box {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.forum-header {
+    display: flex;
+    justify-content: space-between;
+    background: #2d6cdf;
+    color: #fff;
+    padding: 15px;
+}
+
+.forum-header .columns span {
+    margin-left: 40px;
+}
+
+.forum-item {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 2fr;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.forum-item h3 {
+    font-size: 16px;
+}
+
+.forum-item p {
+    font-size: 13px;
+    color: #777;
+}
+
+.stats {
+    text-align: center;
+}
+
+.last {
+    font-size: 14px;
+    color: #444;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #777;
+}
+
+.footer a {
+    margin: 0 10px;
+    color: #555;
+    text-decoration: none;
+}
