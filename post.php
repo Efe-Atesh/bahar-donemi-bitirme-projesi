@@ -13,7 +13,7 @@ SELECT posts.*, users.username
 FROM posts
 INNER JOIN users ON posts.user_id = users.id
 WHERE posts.id = $id
-";
+"; // gönderiyi ve yazanı çeker
 
 $result = mysqli_query($conn, $sql);
 
@@ -23,7 +23,7 @@ if(mysqli_num_rows($result) == 0){
 
 $post = mysqli_fetch_assoc($result);
 
-/* ---------- YORUM KAYDETME ---------- */
+
 $comment_error   = "";
 $comment_success = "";
 
@@ -42,12 +42,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['comment_content'])){
                 $comment_success = "Yorumunuz eklendi.";
             } else {
                 $comment_error = "Yorum eklenirken bir hata oluştu.";
-            }
+            } // yorumu ekler ve sonucu mesaj verir
         }
     }
 }
 
-/* ---------- YORUMLARI ÇEK ---------- */
+
 $comments_sql = "
 SELECT comments.*, users.username
 FROM comments
@@ -55,21 +55,20 @@ INNER JOIN users ON comments.user_id = users.id
 WHERE comments.post_id = $id
 ORDER BY comments.created_at ASC
 ";
-$comments_result = mysqli_query($conn, $comments_sql);
-?>
+$comments_result = mysqli_query($conn, $comments_sql); // veritabanından gönderileri ve yorumları çeker
+?> 
 
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title><?php echo htmlspecialchars($post['title']); ?></title>
+    <title><?php echo ($post['title']); ?></title>
     <link rel="stylesheet" href="post.css">
 </head>
 <body>
 
 <main class="container">
 
-    <!-- GÖNDERI -->
     <div class="forum-box">
         <div class="forum-header">
             <div>Gönderi</div>
@@ -80,16 +79,15 @@ $comments_result = mysqli_query($conn, $comments_sql);
 
         <div class="forum-item">
             <div class="info">
-                <h3><?php echo htmlspecialchars($post['title']); ?></h3>
-                <p><?php echo nl2br(htmlspecialchars($post['content'])); ?></p>
+                <h3><?php echo ($post['title']); ?></h3>
+                <p><?php echo nl2br(($post['content'])); ?></p>
             </div>
-            <div class="stats"><?php echo htmlspecialchars($post['username']); ?></div>
+            <div class="stats"><?php echo ($post['username']); ?></div>
             <div class="stats"><?php echo $post['created_at']; ?></div>
-            <div class="last"><?php echo htmlspecialchars($post['category']); ?></div>
+            <div class="last"><?php echo ($post['category']); ?></div>
         </div>
     </div>
 
-    <!-- YORUMLAR -->
     <div class="comments-section">
         <h2 class="comments-title">Yorumlar</h2>
 
@@ -104,26 +102,24 @@ $comments_result = mysqli_query($conn, $comments_sql);
                         </div>
                         <div class="comment-body">
                             <div class="comment-meta">
-                                <span class="comment-author"><?php echo htmlspecialchars($comment['username']); ?></span>
+                                <span class="comment-author"><?php echo ($comment['username']); ?></span>
                                 <span class="comment-date"><?php echo $comment['created_at']; ?></span>
-                            </div>
-                            <p class="comment-text"><?php echo nl2br(htmlspecialchars($comment['content'])); ?></p>
+                            </div> 
+                            <p class="comment-text"><?php echo nl2br(($comment['content'])); ?></p> 
                         </div>
-                    </div>
+                    </div> 
                 <?php endwhile; ?>
             </div>
-        <?php endif; ?>
-
-        <!-- YORUM FORMU -->
+        <?php endif; ?> 
         <div class="comment-form-box">
-            <h3 class="form-title">Yorum Yaz</h3>
-
+            <h3 class="form-title">Yorum Yaz</h3>  
+                    <!--yorum varsa listeler yoksa yok yazar -->
             <?php if($comment_error): ?>
-                <div class="alert alert-error"><?php echo htmlspecialchars($comment_error); ?></div>
+                <div class="alert alert-error"><?php echo ($comment_error); ?></div>
             <?php endif; ?>
 
             <?php if($comment_success): ?>
-                <div class="alert alert-success"><?php echo htmlspecialchars($comment_success); ?></div>
+                <div class="alert alert-success"><?php echo ($comment_success); ?></div>
             <?php endif; ?>
 
             <?php if(isset($_SESSION['user_id'])): ?>

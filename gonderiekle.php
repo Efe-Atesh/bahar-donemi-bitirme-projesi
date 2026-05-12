@@ -5,7 +5,7 @@ include "db.php";
 if(!isset($_SESSION['username'])){
     header("Location: giris.php");
     exit();
-}
+} // kullanıcı girişini kontrol eder ona göre giriş sayfasına yönlendirir
 
 $username = $_SESSION['username'];
 

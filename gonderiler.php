@@ -86,7 +86,7 @@ $kullanici = isset($_SESSION['username']);
         INNER JOIN users
         ON posts.user_id = users.id
         ORDER BY posts.created_at DESC
-        ";
+        "; // gönderileri kullanıcı adı ile gösterir en eskiden en yeniye sıralar
 
         $sonuc = mysqli_query($conn, $sql);
 
@@ -101,16 +101,16 @@ $kullanici = isset($_SESSION['username']);
             <div class="post-left">
 
                 <div class="category">
-                    <?php echo htmlspecialchars($post['category']); ?>
+                    <?php echo ($post['category']); ?>
                 </div>
 
                 <h2>
                     <a href="post.php?id=<?php echo $post['id']; ?>" class="post-title">
-                 <?php echo htmlspecialchars($post['title']); ?>
+                 <?php echo ($post['title']); ?>
                     </a>
                 </h2>
                 <p>
-                    <?php echo nl2br(htmlspecialchars($post['content'])); ?>
+                    <?php echo nl2br($post['content'])); ?>
                 </p>
 
             </div>
@@ -118,7 +118,7 @@ $kullanici = isset($_SESSION['username']);
             <div class="post-right">
 
                 <span class="author">
-                    <?php echo htmlspecialchars($post['username']); ?>
+                    <?php echo ($post['username']); ?>
                 </span>
 
                 <span class="time">

@@ -8,7 +8,7 @@ if(isset($_POST['register'])){
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
     $kontrol = "SELECT * FROM users WHERE username='$username' OR email='$email'";
-    $sonuc = mysqli_query($conn, $kontrol);
+    $sonuc = mysqli_query($conn, $kontrol); // veri tabanındakiş verileri kontrol eder kullanıcı var mı diye
 
     if(mysqli_num_rows($sonuc) > 0){
         echo "Bu kullanıcı zaten kayıtlı!";
@@ -21,7 +21,7 @@ if(isset($_POST['register'])){
             header("Location: giris.php");
         }else{
             echo "Hata oluştu";
-        }
+        } // kullanıcı varsa kayıt olmaz yoksa veri tabanına kontrol eder ve giriş sayfasına yönlendirir
     }
 }
 ?>

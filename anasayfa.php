@@ -71,7 +71,7 @@ $kullanici = isset($_SESSION['username']); // kullanıcı girişini kontrol eder
         ON posts.user_id = users.id
         ORDER BY posts.created_at DESC
         LIMIT 5
-        ";    // eklenen 
+        ";    // eklenen son 5 gönderi çeker
 
         $sonuc = mysqli_query($conn, $sql);
 
@@ -86,22 +86,22 @@ $kullanici = isset($_SESSION['username']); // kullanıcı girişini kontrol eder
     <div class="info">
 <h2>
     <a href="post.php?id=<?php echo $post['id']; ?>" class="post-title">
-        <?php echo htmlspecialchars($post['title']); ?>
+        <?php echo ($post['title']); ?>
     </a>
 </h2>
 
         <p>
-            <?php echo htmlspecialchars($post['content']); ?>
+            <?php echo ($post['content']); ?>
         </p>
 
     </div>
 
     <div class="stats">
-        <?php echo htmlspecialchars($post['category']); ?>
+        <?php echo ($post['category']); ?>
     </div>
 
     <div class="stats">
-        <?php echo htmlspecialchars($post['username']); ?>
+        <?php echo ($post['username']); ?>
     </div>
 
     <div class="last">
