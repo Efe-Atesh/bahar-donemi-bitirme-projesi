@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #333;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.navbar nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #555;
+}
+
+.navbar nav a.active {
+    color: #2d6cdf;
+    border-bottom: 2px solid #2d6cdf;
+    padding-bottom: 5px;
+}
+
+/* ACTIONS */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.actions input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.login,
+.register {
+    color: #000;
+    background: #fff;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* 🔥 PAGE TITLE (DÜZELTİLDİ) */
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+}
+
+.page-title p {
+    color: #777;
+}
+
+/* 🔥 POST BUTTON */
+.post-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.post-btn:hover {
+    background: #1d4ed8;
+}
+
+/* POSTS */
+.posts-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+}
+
+.post-left {
+    width: 75%;
+}
+
+.category {
+    display: inline-block;
+    background: #2d6cdf;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.post-left h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.post-left p {
+    color: #666;
+    font-size: 14px;
+}
+
+.post-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.author {
+    font-weight: bold;
+}
+
+.time {
+    color: #777;
+    font-size: 14px;
+}
+
+.comments {
+    color: #2d6cdf;
+    font-size: 14px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    color: #777;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .page-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .post-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .post-left {
+        width: 100%;
+    }
+
+    .post-right {
+        text-align: left;
+    }
+}.post-detail {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.post-detail h1 {
+    margin-top: 15px;
+    font-size: 28px;
+}
+
+.meta {
+    margin-top: 10px;
+    color: #777;
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.content {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+.forum-item .info h3 {
+    font-size: 22px;
+    color: #222;
+}
+
+.forum-item .info p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.forum-item {
+    align-items: flex-start;
+}

@@ -56,12 +56,23 @@ body {
 }
 
 .login {
-    background: #eee;
+    color: #000000;
+    background: #fff;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .register {
-    background: #2d6cdf;
-    color: #fff;
+     background: #fff;
+    color: #000000;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .container {
@@ -76,44 +87,47 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-.forum-header {
-    display: flex;
-    justify-content: space-between;
-    background: #2d6cdf;
-    color: #fff;
-    padding: 15px;
+.forum-header,
+.forum-item{
+    display:grid;
+    grid-template-columns: 4fr 1fr 1fr 1.5fr;
+    align-items:center;
+    gap:20px;
 }
 
-.forum-header .columns span {
-    margin-left: 40px;
+.forum-header{
+    background:#2563eb;
+    color:white;
+    padding:20px;
+    border-radius:10px 10px 0 0;
+    font-weight:bold;
 }
 
-.forum-item {
-    display: grid;
-    grid-template-columns: 3fr 1fr 1fr 2fr;
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    align-items: center;
+.forum-item{
+    padding:20px;
+    border-bottom:1px solid #ddd;
+    background:white;
 }
 
-.forum-item h3 {
-    font-size: 16px;
+.info h3{
+    margin-bottom:8px;
+    font-size:18px;
 }
 
-.forum-item p {
-    font-size: 13px;
-    color: #777;
+.info p{
+    color:#666;
+    font-size:15px;
 }
 
-.stats {
-    text-align: center;
+.stats,
+.last{
+    text-align:center;
+    word-break:break-word;
 }
 
-.last {
-    font-size: 14px;
-    color: #444;
+.last{
+    font-size:14px;
 }
-
 .footer {
     text-align: center;
     padding: 20px;
