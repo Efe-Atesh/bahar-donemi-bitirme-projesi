@@ -10,8 +10,8 @@ $kullanici = isset($_SESSION['username']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Son Gönderiler</title>
-    <link rel="stylesheet" href="songonderiler.css">
+    <title>Gönderiler</title>
+    <link rel="stylesheet" href="gonderiler.css">
 </head>
 <body>
 
@@ -22,8 +22,8 @@ $kullanici = isset($_SESSION['username']);
             Ana Sayfa
         </a>
 
-        <a href="songonderiler.php" class="active">
-            Son Gönderiler
+        <a href="gonderiler.php" class="active">
+            Gönderiler
         </a>
 
     </nav>
@@ -62,7 +62,7 @@ $kullanici = isset($_SESSION['username']);
     <div class="page-title">
 
         <div class="title-group">
-            <h1>Son Gönderiler</h1>
+            <h1>Gönderiler</h1>
             <p>Forumdaki en yeni paylaşımlar</p>
         </div>
 

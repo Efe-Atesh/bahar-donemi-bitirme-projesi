@@ -2,7 +2,7 @@
 session_start();
 include "db.php";
 
-$kullanici = isset($_SESSION['username']);
+$kullanici = isset($_SESSION['username']); // kullanıcı girişini kontrol eder 
 ?>
 
 <!DOCTYPE html>
@@ -19,7 +19,7 @@ $kullanici = isset($_SESSION['username']);
 
     <nav>
         <a href="anasayfa.php" class="active">Ana Sayfa</a>
-        <a href="songonderiler.php">Son Gönderiler</a>
+        <a href="gonderiler.php">Gönderiler</a>
     </nav>
 
     <div class="actions">
@@ -70,8 +70,8 @@ $kullanici = isset($_SESSION['username']);
         INNER JOIN users
         ON posts.user_id = users.id
         ORDER BY posts.created_at DESC
-        LIMIT 10
-        ";
+        LIMIT 5
+        ";    // eklenen 
 
         $sonuc = mysqli_query($conn, $sql);
 

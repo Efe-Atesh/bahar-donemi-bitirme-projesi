@@ -29,7 +29,7 @@ if(isset($_POST['paylas'])){
 
     if(mysqli_query($conn,$sql)){
 
-        header("Location: songonderiler.php");
+        header("Location: gonderiler.php");
 
     }else{
 
